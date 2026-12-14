@@ -26,7 +26,7 @@ spec:
           enum:
             - dev
             - prod
-            
+
   steps:
     - id: fetch-base
       name: Fetch Base
@@ -37,6 +37,7 @@ spec:
           app_name: ${{parameters.component_id}}
           app_env: ${{parameters.environment}}
 
+
     - id: publish
       name: Publish
       action: publish:github
@@ -45,6 +46,7 @@ spec:
         repoUrl: github.com?owner=avigalp&repo=${{parameters.component_id}}
         protectDefaultBranch: false
         repoVisibility: public
+        defaultBranch: master
 
     - id: register
       name: Register
